@@ -145,7 +145,7 @@ namespace _project.Scripts.Core
 
             var anonymousId = GetOrCreateAnonymousId();
             _board = GameMaster.Instance ? GameMaster.Instance.pathBuildBoard : FindAnyObjectByType<PathBuildBoard>();
-            _sessionStartedAt = Time.realtimeSinceStartup;
+            _sessionStartedAt = Time.unscaledTime;
 
             if (summitReady)
             {
@@ -238,7 +238,7 @@ namespace _project.Scripts.Core
             _finishing = true;
 
             var controller = GameMaster.Instance ? GameMaster.Instance.turnController : null;
-            var duration = Mathf.Max(0f, Time.realtimeSinceStartup - _sessionStartedAt);
+            var duration = Mathf.Max(0f, Time.unscaledTime - _sessionStartedAt);
             var summary = new Dictionary<string, string>
             {
                 { "duration-seconds", F(duration) },
