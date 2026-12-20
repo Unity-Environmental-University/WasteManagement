@@ -64,6 +64,7 @@ namespace _project.Scripts.Core
 
         private string _recordingId;
         private string _recordingName;
+        // Keep frames and both event streams on the same unscaled clock as replay duration.
         private float _recordingStartTime;
         private float _sampleInterval;
         private readonly List<SubjectData> _subjects = new();
@@ -109,7 +110,7 @@ namespace _project.Scripts.Core
         {
             if (!IsRecording) return;
 
-            var elapsed = Time.time - _recordingStartTime;
+            var elapsed = Time.unscaledTime - _recordingStartTime;
 
             foreach (var subject in _subjects)
             {
@@ -173,7 +174,7 @@ namespace _project.Scripts.Core
             _syncedEventCount = 0;
             _globalEventBase = 0;
             _segmentSequence = 0;
-            _recordingStartTime = Time.time;
+            _recordingStartTime = Time.unscaledTime;
             _sampleInterval = 1f / sampleRate;
             ApplySummitLinkMetadata();
             IsRecording = true;
@@ -261,7 +262,7 @@ namespace _project.Scripts.Core
 
             _recordingEvents.Add(new EventData
             {
-                T = Time.time - _recordingStartTime,
+                T = Time.unscaledTime - _recordingStartTime,
                 Name = eventName,
                 Data = data ?? new Dictionary<string, string>()
             });
@@ -280,7 +281,7 @@ namespace _project.Scripts.Core
 
             _subjects[subjectIndex].Events.Add(new EventData
             {
-                T = Time.time - _recordingStartTime,
+                T = Time.unscaledTime - _recordingStartTime,
                 Name = eventName,
                 Data = data ?? new Dictionary<string, string>()
             });
